@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل معامل الأسنان</title>
+<meta name="claude:search" content="نسخة تجريبية لدليل معامل أسنان: بحث بالمحافظة والتخصص، صفحة لكل معمل، طلب تجربة أول حالة، وتقرير للمعمل. كل المعامل والأرقام وهمية.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f4;--card:#fff;--ink:#12303a;--mute:#56707a;--line:#cfdde0;--brand:#0b6e7a;--on:#fff;--ad:#8a5a00;--adbg:#fdf0cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1b20;--card:#162a31;--ink:#e6f1f3;--mute:#9bb5bc;--line:#2b454e;--brand:#5cc8d2;--on:#06242a;--ad:#f5cf73;--adbg:#3a2f12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1b20;--card:#162a31;--ink:#e6f1f3;--mute:#9bb5bc;--line:#2b454e;--brand:#5cc8d2;--on:#06242a;--ad:#f5cf73;--adbg:#3a2f12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Tajawal,Tahoma,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.8rem;font-weight:800;margin:8px 0 0;line-height:1.3}
+h2{font-size:1.2rem;margin:0}
+p{margin:6px 0}
+.m{color:var(--mute);font-size:.92rem}
+nav{display:flex;gap:8px;margin:14px 0}
+button,select{font:500 1rem Tajawal,Tahoma,sans-serif;border-radius:10px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.f{display:flex;gap:8px}.f select{flex:1;min-width:0}
+.lab{background:var(--card);border-bottom:1px solid var(--line);padding:14px;margin-top:10px;border-radius:12px}
+.ad{background:var(--adbg);color:var(--ad);font-size:.8rem;padding:1px 8px;border-radius:6px}
+.shade{display:flex;gap:3px;margin:8px 0}
+.shade i{flex:1;height:26px;border-radius:4px 4px 12px 12px;border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.num{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+.num b{font-size:1.3rem}
+main{padding:0 14px 96px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--brand);color:var(--on);margin:0 -14px 12px;padding:12px 16px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:0;font-size:.85rem}
+nav{position:fixed;bottom:0;left:0;right:0;margin:0;gap:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:3}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:4px;font-size:.9rem}
+nav button span{display:block;font-size:1.4rem;line-height:1.3}
+nav button.on{background:none;color:var(--brand);font-weight:800}
+.lab{border:1px solid var(--line);border-radius:18px}
+.row button{flex:1}
+.back{margin-top:4px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:4}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e7a">
+</head>
+<body>
+<main>
+<header><h1>دليل معامل الأسنان</h1><p>نسخة تجريبية: كل المعامل والأرقام وهمية.</p></header>
+<nav><button id="d" class="on"><span aria-hidden="true">🦷</span>أنا دكتور</button><button id="l"><span aria-hidden="true">📊</span>أنا معمل</button></nav>
+<div id="view"></div>
+</main>
+<script>
+var labs=[
+{n:"معمل تجريبي 1",g:"القاهرة",s:["زيركون","زرع"],t:"4 أيام",o:"خصم 30% على أول حالة",ad:1},
+{n:"معمل تجريبي 2",g:"الجيزة",s:["أطقم متحركة"],t:"6 أيام",o:"إعادة أول حالة مجانًا"},
+{n:"معمل تجريبي 3",g:"الإسكندرية",s:["تقويم"],t:"7 أيام",o:"خصم 20% على أول حالة"},
+{n:"معمل تجريبي 4",g:"القاهرة",s:["تقويم","أطقم متحركة"],t:"5 أيام",o:"توصيل أول حالة مجانًا"}];
+var gov="",spec="",open=null,asked={},seen={},V=document.getElementById("view");
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function opts(list,sel,all){return '<option value="">'+all+'</option>'+list.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+x+'</option>'}).join("")}
+function card(x,i){
+var h='<section class="lab"><h2>'+x.n+(x.ad?' <span class="ad">إعلان</span>':'')+'</h2><p class="m">'+x.g+'، '+x.s.join("، ")+'. التسليم خلال '+x.t+'</p><p>'+x.o+'</p>';
+if(open===i){
+h+='<p class="m">مكان صور الشغل:</p><div class="shade"><i style="background:#f6f1e4"></i><i style="background:#efe6cf"></i><i style="background:#e7dab9"></i><i style="background:#dccba2"></i></div>';
+h+=asked[i]?'<p><b>طلب التجربة اتسجل.</b> دي تجربة، ومفيش رسالة اتبعتت.</p>':'<div class="row"><button class="on" data-ask="'+i+'">عايز أجرب</button></div><p class="m">زرار واتساب هيشتغل لما نضيف أرقام حقيقية.</p>';
+}
+return h+(open===i?'':'<div class="row"><button data-open="'+i+'">شوف المعمل</button></div>')+'</section>'}
+function doctor(){
+if(open!==null){V.innerHTML='<button class="back" data-open="'+open+'">رجوع للقايمة</button>'+card(labs[open],open);return}
+var list=labs.map(function(x,i){return [x,i]}).filter(function(p){return(!gov||p[0].g===gov)&&(!spec||p[0].s.indexOf(spec)>-1)});
+V.innerHTML='<div class="f"><select id="g" aria-label="المحافظة">'+opts(uniq(labs.map(function(x){return x.g})),gov,"كل المحافظات")+'</select><select id="s" aria-label="التخصص">'+opts(uniq([].concat.apply([],labs.map(function(x){return x.s}))),spec,"كل التخصصات")+'</select></div>'+(list.length?list.map(function(p){return card(p[0],p[1])}).join(""):'<p class="lab">مفيش معمل بالاختيار ده. غيّر المحافظة أو التخصص.</p>')}
+function labView(){
+var v=Object.keys(seen).length,a=Object.keys(asked).length;
+V.innerHTML='<section class="lab"><h2>تقرير المعمل</h2><p class="m">من تجربتك دلوقتي على الموبايل ده، لكل المعامل.</p><div class="num">صفحات معامل اتفتحت<b>'+v+'</b></div><div class="num">طلبات تجربة<b>'+a+'</b></div><p class="m">في النسخة الحقيقية كل معمل يشوف أرقامه الشهرية، ويدفع اشتراك على الظهور.</p></section>'}
+var mode=doctor;
+document.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+if(b.id==="d"||b.id==="l"){mode=b.id==="d"?doctor:labView;document.getElementById("d").className=b.id==="d"?"on":"";document.getElementById("l").className=b.id==="l"?"on":""}
+else if(b.dataset.open){var i=+b.dataset.open;open=open===i?null:i;if(open!==null)seen[i]=1;scrollTo(0,0)}
+else if(b.dataset.ask){asked[b.dataset.ask]=1}
+mode()});
+V.addEventListener("change",function(e){if(e.target.id==="g")gov=e.target.value;else spec=e.target.value;mode()});
+mode();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
